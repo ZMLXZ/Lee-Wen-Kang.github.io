@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>认识马来西亚 · Malaysia</title>
+  <meta name="description" content="一页式高质量网页：用图文并茂、结构清晰的方式，全面介绍马来西亚的地理、历史、文化、景点与美食。" />
+  <link rel="preconnect" href="https://images.unsplash.com" />
+  <style>
+    /* CSS 设计：沉稳但活泼的现代风格，响应式 + 暗色模式 */
+    :root {
+      --bg: #f7f7fb;
+      --panel: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --primary: #006d77; /* 海蓝色 */
+      --primary-2: #83c5be; /* 清新辅色 */
+      --accent: #ffb703; /* 高亮色 */
+      --ring: rgba(0, 109, 119, 0.25);
+      --shadow: 0 10px 25px rgba(0,0,0,.08);
+      --radius: 18px;
+      --maxw: 1200px;
+    }
+
+    /* 暗色模式变量 */
+    .dark {
+      --bg: #0f172a;
+      --panel: #111827;
+      --text: #e5e7eb;
+      --muted: #9ca3af;
+      --primary: #22d3ee;
+      --primary-2: #0891b2;
+      --accent: #fde047;
+      --ring: rgba(34, 211, 238, 0.25);
+      --shadow: 0 12px 28px rgba(0,0,0,.35);
+    }
+
+    html, body { height: 100%; }
+    body {
+      margin: 0; font: 16px/1.7 system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+      background: var(--bg); color: var(--text);
+    }
+
+    /* Layout */
+    .container { max-width: var(--maxw); margin: 0 auto; padding: 0 20px; }
+
+    header.site {
+      position: sticky; top: 0; z-index: 40; backdrop-filter: saturate(120%) blur(8px);
+      background: color-mix(in oklab, var(--bg) 75%, transparent);
+      border-bottom: 1px solid color-mix(in oklab, var(--muted) 15%, transparent);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 66px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: .3px; }
+    .brand .logo { width: 34px; height: 34px; border-radius: 10px; background: linear-gradient(135deg, var(--primary), var(--primary-2)); box-shadow: var(--shadow); position: relative; }
+    .brand .logo::after { content: "MY"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 12px; color: #fff; font-weight: 900; }
+
+    .nav a { color: var(--text); text-decoration: none; font-weight: 600; opacity: .9; }
+    .nav a:hover { opacity: 1; }
+    .nav .links { display: flex; gap: 18px; align-items: center; }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; border: 0; cursor: pointer; padding: 10px 14px; border-radius: 12px; font-weight: 700; }
+    .btn.primary { background: var(--primary); color: #fff; box-shadow: var(--shadow); }
+    .btn.ghost { background: transparent; color: var(--text); border: 1px solid color-mix(in oklab, var(--text) 12%, transparent); }
+
+    /* Hero */
+    .hero { position: relative; }
+    .hero .wrap {
+      display: grid; grid-template-columns: 1.25fr 1fr; gap: 28px; align-items: center; padding: 48px 0 24px;
+    }
+    .hero h1 { font-size: clamp(28px, 4vw, 44px); line-height: 1.2; margin: 0 0 10px; }
+    .hero p { margin: 0 0 18px; color: var(--muted); }
+
+    .hero .card {
+      background: var(--panel); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; border: 1px solid color-mix(in oklab, var(--muted) 15%, transparent);
+    }
+    .hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .hero .badge {
+      display: inline-flex; gap: 10px; align-items: center; background: color-mix(in oklab, var(--primary) 12%, var(--panel)); color: var(--text); padding: 6px 10px; border-radius: 999px; font-weight: 700; border: 1px solid var(--primary-2);
+    }
+
+    /* Sections */
+    section { padding: 52px 0; }
+    section .section-head { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+    .section-head h2 { margin: 0; font-size: clamp(22px, 3vw, 32px); }
+    .section-head p { margin: 6px 0 0; color: var(--muted); }
+
+    .grid { display: grid; gap: 18px; }
+    .grid.cols-3 { grid-template-columns: repeat(3, minmax(0,1fr)); }
+    .grid.cols-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .card { background: var(--panel); border-radius: var(--radius); padding: 18px; border: 1px solid color-mix(in oklab, var(--muted) 15%, transparent); box-shadow: var(--shadow); }
+    .card h3 { margin: 8px 0 6px; font-size: 20px; }
+    .card p { margin: 0; color: var(--muted); }
+
+    .media { border-radius: 14px; overflow: hidden; margin-bottom: 12px; }
+
+    /* Facts ribbon */
+    .facts { display: grid; grid-template-columns: repeat(5, minmax(0,1fr)); gap: 12px; }
+    .fact { background: linear-gradient(180deg, color-mix(in oklab, var(--panel) 80%, transparent), var(--panel)); border: 1px solid color-mix(in oklab, var(--muted) 15%, transparent); border-radius: 16px; padding: 14px; text-align: center; box-shadow: var(--shadow);
+    }
+    .fact strong { display: block; font-size: 22px; }
+    .fact span { color: var(--muted); font-size: 12px; letter-spacing: .3px; }
+
+    /* Gallery */
+    .gallery { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+    .gallery .g { position: relative; aspect-ratio: 1.2/1; overflow: hidden; border-radius: 14px; border: 1px solid color-mix(in oklab, var(--muted) 15%, transparent); box-shadow: var(--shadow); }
+    .gallery .g img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; display: block; }
+    .gallery .g:hover img { transform: scale(1.05); }
+
+    /* CTA */
+    .cta { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; align-items: center; }
+    .cta .panel { background: linear-gradient(135deg, color-mix(in oklab, var(--primary) 20%, var(--panel)), var(--panel)); border: 1px solid var(--primary-2); border-radius: var(--radius); padding: 20px; box-shadow: var(--shadow); }
+
+    footer { padding: 36px 0; color: var(--muted); font-size: 14px; }
+
+    /* Utilities */
+    .tag { display: inline-block; padding: 4px 10px; border-radius: 999px; background: color-mix(in oklab, var(--primary) 12%, var(--panel)); border: 1px solid color-mix(in oklab, var(--primary) 20%, transparent); font-weight: 700; font-size: 12px; }
+    .muted { color: var(--muted); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+
+    /* Responsive */
+    @media (max-width: 1000px) { .hero .wrap, .cta { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .grid.cols-3 { grid-template-columns: 1fr 1fr; } .facts { grid-template-columns: 1fr 1fr 1fr; } .gallery { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .grid.cols-2 { grid-template-columns: 1fr; } .facts { grid-template-columns: 1fr 1fr; } .gallery { grid-template-columns: repeat(2, 1fr); } .nav .links { display:none; } }
+
+    /* Simple reveal on scroll */
+    [data-reveal] { opacity: 0; transform: translateY(10px); transition: opacity .6s ease, transform .6s ease; }
+    [data-reveal].visible { opacity: 1; transform: translateY(0); }
+
+    /* Back to top */
+    #backTop { position: fixed; right: 18px; bottom: 18px; border-radius: 999px; padding: 10px 12px; box-shadow: var(--shadow); background: var(--primary); color: #fff; border: none; display: none; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <a class="sr-only" href="#main">跳到主要内容</a>
+  <header class="site">
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>认识马来西亚 <span class="muted">Malaysia</span></div>
+      </div>
+      <nav class="links" aria-label="主导航">
+        <a href="#geography">地理</a>
+        <a href="#history">历史</a>
+        <a href="#culture">文化</a>
+        <a href="#attractions">景点</a>
+        <a href="#cuisine">美食</a>
+      </nav>
+      <div class="actions">
+        <button class="btn ghost" id="themeToggle" aria-label="切换明暗模式">🌓</button>
+        <a class="btn primary" href="#cuisine">开始探索</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container wrap">
+        <div>
+          <span class="badge">东南亚 · 多元文化 · 热带天堂</span>
+          <h1>马来西亚：雨林与海风交织的多元国度</h1>
+          <p>联邦宪政君主制国家，由马来半岛与婆罗洲北部的沙巴与砂拉越组成。首都 <strong>吉隆坡</strong>，联邦行政中心位于 <strong>布城</strong>。这里有世界最古老的热带雨林、国际化都市天际线，以及彼此交融的马来、华人、印度与原住民文化。</p>
+          <div class="facts" style="margin-top:14px">
+            <div class="fact" title="首都"><strong>吉隆坡</strong><span>首都/最大城市</span></div>
+            <div class="fact" title="政体"><strong>君主立宪</strong><span>九州轮值元首</span></div>
+            <div class="fact" title="语言"><strong>马来语</strong><span>国语，英语广泛使用</span></div>
+            <div class="fact" title="货币"><strong>MYR</strong><span>马来西亚令吉</span></div>
+            <div class="fact" title="时区"><strong>UTC+8</strong><span>马来西亚时间</span></div>
+          </div>
+        </div>
+        <figure class="card media" aria-label="马来西亚风景大图">
+          <img loading="lazy" alt="兰卡威翡翠海与石灰岩海岸线的航拍图" src="https://images.unsplash.com/photo-1574333751965-530274b3bb71?q=80&w=1600&auto=format&fit=crop"/>
+        </figure>
+      </div>
+    </section>
+
+    <!-- 地理 -->
+    <section id="geography" class="container" data-reveal>
+      <div class="section-head">
+        <div>
+          <span class="tag">Geography</span>
+          <h2>地理与自然生态</h2>
+          <p>赤道附近的热带气候，常年温暖湿润。西马与东马被南中国海分隔，山地、雨林、红树林与珊瑚礁相映成趣。</p>
+        </div>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <div class="media"><img loading="lazy" alt="国家公园古老雨林" src="https://images.unsplash.com/photo-1482192505345-5655af888cc4?q=80&w=1200&auto=format&fit=crop"></div>
+          <h3>雨林王国</h3>
+          <p>国家公园（Taman Negara）被认为是地球上最古老的雨林之一，丰富物种包括马来虎、长鼻猴与犀鸟。</p>
+        </article>
+        <article class="card">
+          <div class="media"><img loading="lazy" alt="神山日出云海" src="https://images.unsplash.com/photo-1595245068126-4f405d9b8a1f?q=80&w=1200&auto=format&fit=crop"></div>
+          <h3>巍峨山脉</h3>
+          <p>东马沙巴的京那巴鲁山（4,095m）为马来西亚最高峰，周边国家公园是世界自然遗产，吸引登山客朝圣。</p>
+        </article>
+        <article class="card">
+          <div class="media"><img loading="lazy" alt="刁曼岛清澈海水与珊瑚" src="https://images.unsplash.com/photo-1589308078059-be1415eab4c3?q=80&w=1200&auto=format&fit=crop"></div>
+          <h3>蔚蓝海域</h3>
+          <p>停泊岛、刁曼岛与诗巴丹以清澈能见度与珊瑚生态闻名世界，是浮潜与潜水的天堂。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 历史 -->
+    <section id="history" class="container" data-reveal>
+      <div class="section-head">
+        <div>
+          <span class="tag">History</span>
+          <h2>历史脉络</h2>
+          <p>从马六甲苏丹国到海上贸易枢纽，再到现代联邦国家，历史沉淀塑造了独有的多元社会。</p>
+        </div>
+      </div>
+      <div class="grid cols-2">
+        <article class="card">
+          <h3>马六甲的辉煌</h3>
+          <p>15世纪的马六甲苏丹国因控制马六甲海峡而崛起，成为连接东西方的重要贸易港，吸引阿拉伯、印度与中国商旅。</p>
+        </article>
+        <article class="card">
+          <h3>殖民与独立</h3>
+          <p>葡萄牙、荷兰与英国先后统治，留下城堡、教堂与铁路等遗产。1957年8月31日马来亚联合邦独立，1963年9月16日成立马来西亚。</p>
+        </article>
+      </div>
+      <div class="gallery" style="margin-top:14px">
+        <div class="g"><img loading="lazy" alt="马六甲河沿岸彩色老屋" src="https://images.unsplash.com/photo-1589872071123-617a48b24b86?q=80&w=1200&auto=format&fit=crop"></div>
+        <div class="g"><img loading="lazy" alt="吉隆坡火车站的摩尔式建筑细节" src="https://images.unsplash.com/photo-1608105535599-5c592ea9ce4a?q=80&w=1200&auto=format&fit=crop"></div>
+        <div class="g"><img loading="lazy" alt="独立广场与苏丹阿都沙末大厦" src="https://images.unsplash.com/photo-1584697964350-3b6b817980a2?q=80&w=1200&auto=format&fit=crop"></div>
+        <div class="g"><img loading="lazy" alt="槟城乔治市街头壁画" src="https://images.unsplash.com/photo-1600658162923-e5a1a7e25f1b?q=80&w=1200&auto=format&fit=crop"></div>
+        <div class="g"><img loading="lazy" alt="娘惹风格建筑外立面" src="https://images.unsplash.com/photo-1512455237437-bb4e0c3a3b42?q=80&w=1200&auto=format&fit=crop"></div>
+        <div class="g"><img loading="lazy" alt="日落下的双子塔" src="https://images.unsplash.com/photo-1551271251-64d2a54b14c3?q=80&w=1200&auto=format&fit=crop"></div>
+      </div>
+    </section>
+
+    <!-- 文化 -->
+    <section id="culture" class="container" data-reveal>
+      <div class="section-head">
+        <div>
+          <span class="tag">Culture</span>
+          <h2>多元文化的和声</h2>
+          <p>马来、华人、印度与原住民（Orang Asli、砂沙两州原住民族群）交织，为节庆、语言与艺术带来缤纷色彩。</p>
+        </div>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <div class="media"><img loading="lazy" alt="开斋节灯饰与传统服饰" src="https://images.unsplash.com/photo-1625851367142-0f6c708a29fb?q=80&w=1200&auto=format&fit=crop"></div>
+          <h3>节庆共融</h3>
+          <p>开斋节、农历新年、屠妖节与丰收节等全国同庆，开启门户（open house）体现热情与包容。</p>
+        </article>
+        <article class="card">
+          <div class="media"><img loading="lazy" alt="蜡染图样的细节" src="https://images.unsplash.com/photo-1526731404263-6c69b50609e9?q=80&w=1200&auto=format&fit=crop"></div>
+          <h3>工艺与艺术</h3>
+          <p>蜡染、宋吉纱丽、皮影戏与甘美兰等传统艺术历久弥新，现代街头艺术与文创更添活力。</p>
+        </article>
+        <article class="card">
+          <div class="media"><img loading="lazy" alt="拉茶在高处拉出的泡沫" src="https://images.unsplash.com/photo-1699291006127-1a0c0c300c10?q=80&w=1200&auto=format&fit=crop"></div>
+          <h3>语言与日常</h3>
+          <p>马来语为国语，英语广泛使用；华语、泰米尔语与各方言共存于日常，茶室里的“拉茶文化”连接社区。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 景点 -->
+    <section id="attractions" class="container" data-reveal>
+      <div class="section-head">
+        <div>
+          <span class="tag">Attractions</span>
+          <h2>必访景点</h2>
+          <p>从现代都市到世界级自然奇观，动静皆宜的旅程选择。</p>
+        </div>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <div class="media"><img loading="lazy" alt="吉隆坡双子塔夜景" src="https://images.unsplash.com/photo-1505275350441-83dcda8eeef5?q=80&w=1200&auto=format&fit=crop"></div>
+          <h3>吉隆坡双子塔</h3>
+          <p>全球地标之一，空中走廊与观景台俯瞰城市脉络，周边衔接KLCC公园与购物中心。</p>
+        </article>
+        <article class="card">
+          <div class="media"><img loading="lazy" alt="槟城升旗山缆车与城市远景" src="https://images.unsplash.com/photo-1548374158-43ac30ff9ff2?q=80&w=1200&auto=format&fit=crop"></div>
+          <h3>槟城乔治市</h3>
+          <p>联合国教科文组织世界文化遗产，殖民与南洋风情交织，美食与壁画巷闻名。</p>
+        </article>
+        <article class="card">
+          <div class="media"><img loading="lazy" alt="沙巴诗巴丹海域的潜水员与海龟" src="https://images.unsplash.com/photo-1479258962458-93ee931f1a52?q=80&w=1200&auto=format&fit=crop"></div>
+          <h3>诗巴丹潜水</h3>
+          <p>世界级潜点，海龟、杰克鱼风暴与陡降海底地形闻名；需预约与限额保护生态。</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 美食 -->
+    <section id="cuisine" class="container" data-reveal>
+      <div class="section-head">
+        <div>
+          <span class="tag">Cuisine</span>
+          <h2>舌尖上的马来西亚</h2>
+          <p>多元民族带来味蕾的烟火，椰浆、香料与酱料的魔法让人一试难忘。</p>
+        </div>
+      </div>
+      <div class="grid cols-3">
+        <article class="card">
+          <div class="media"><img loading="lazy" alt="椰浆饭搭配参巴与炸鸡" src="https://images.unsplash.com/photo-1615488264662-63be9e5a9c52?q=80&w=1200&auto=format&fit=crop"></div>
+          <h3>椰浆饭（Nasi Lemak）</h3>
+          <p>香浓椰浆饭配参巴辣酱、小鱼干与花生，可加炸鸡或仁当，是国民早餐首选。</p>
+        </article>
+        <article class="card">
+          <div class="media"><img loading="lazy" alt="叻沙的汤汁与配料" src="https://images.unsplash.com/photo-1604908177076-f85451f55663?q=80&w=1200&auto=format&fit=crop"></div>
+          <h3>叻沙（Laksa）</h3>
+          <p>分为椰奶咖喱叻沙与酸辣亚参叻沙两大系，香草与海鲜汤底层次丰富。</p>
+        </article>
+        <article class="card">
+          <div class="media"><img loading="lazy" alt="沙爹竹签烤肉配花生酱" src="https://images.unsplash.com/photo-1653361840717-2bef4b5d7cc3?q=80&w=1200&auto=format&fit=crop"></div>
+          <h3>沙爹（Satay）</h3>
+          <p>炭火串烧配花生酱与黄瓜洋葱，路边摊与夜市的烟火气代表。</p>
+        </article>
+      </div>
+
+      <div class="cta" style="margin-top:18px">
+        <div class="panel">
+          <h3 style="margin-top:0">旅行贴士</h3>
+          <ul>
+            <li><strong>最佳季节：</strong>西岸（槟城、兰卡威）11–4月较干；东岸（停泊、刁曼）3–10月更适潜游。</li>
+            <li><strong>交通：</strong>城际可飞行或乘巴士；城市内可用地铁、轻轨与电召车。</li>
+            <li><strong>礼仪：</strong>进入清真寺需着装得体；公共场合尊重宗教与文化习俗。</li>
+          </ul>
+        </div>
+        <figure class="card media" aria-label="茶室与小吃摊">
+          <img loading="lazy" alt="夜市与街头美食摊的热闹场景" src="https://images.unsplash.com/photo-1554672408-96f3666a52a2?q=80&w=1600&auto=format&fit=crop" />
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© <span id="year"></span> 认识马来西亚 · 设计与前端演示页面</div>
+      <div class="muted">本页仅为教学与展示用途，图片来源 Unsplash。</div>
+    </div>
+  </footer>
+
+  <button id="backTop" aria-label="返回顶部">↑</button>
+
+  <script>
+    // 年份
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 明暗模式切换（记忆在 localStorage）
+    const root = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+    if (saved === 'dark' || (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+      root.classList.add('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+      root.classList.toggle('dark');
+      localStorage.setItem('theme', root.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    // 平滑滚动 + 活动链接指示（scroll spy 简化版）
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const id = a.getAttribute('href');
+        const el = document.querySelector(id);
+        if (el) {
+          e.preventDefault();
+          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+
+    const sections = ['#geography', '#history', '#culture', '#attractions', '#cuisine'].map(s => document.querySelector(s));
+    const links = [...document.querySelectorAll('header .links a')];
+    const activate = (id) => links.forEach(l => l.style.opacity = (l.getAttribute('href') === id ? '1' : '.65'));
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) activate('#' + entry.target.id);
+      });
+    }, { threshold: 0.3 });
+    sections.forEach(s => s && observer.observe(s));
+
+    // Reveal on scroll
+    const rev = document.querySelectorAll('[data-reveal]');
+    const revObs = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+    }, { threshold: 0.15 });
+    rev.forEach(el => revObs.observe(el));
+
+    // Back to top
+    const back = document.getElementById('backTop');
+    window.addEventListener('scroll', () => {
+      back.style.display = window.scrollY > 600 ? 'inline-flex' : 'none';
+    });
+    back.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>
